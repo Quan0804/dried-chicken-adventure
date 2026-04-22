@@ -2,15 +2,6 @@
     🎮 2D Hand-Controlled Platform Game
 </h2>
 
-<div align="center">
-
-[![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](#)
-[![Pygame](https://img.shields.io/badge/Pygame-green?style=for-the-badge)](#)
-[![MediaPipe](https://img.shields.io/badge/MediaPipe-blue?style=for-the-badge)](#)
-[![Computer Vision](https://img.shields.io/badge/Computer%20Vision-orange?style=for-the-badge)](#)
-
-</div>
-
 ---
 
 ## 1. Giới thiệu
