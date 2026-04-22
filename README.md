@@ -1,63 +1,85 @@
-# 2D Hand-Controlled Platform Game
+<h2 align="center">
+    🎮 2D Hand-Controlled Platform Game
+</h2>
 
-This project contains:
+<div align="center">
 
-- `main.py` - module-based entry point
-- `hand_tracking.py` - webcam and MediaPipe hand detection thread
-- `game.py` - pygame game loop, player, map, coins, enemies, menu
+[![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](#)
+[![Pygame](https://img.shields.io/badge/Pygame-green?style=for-the-badge)](#)
+[![MediaPipe](https://img.shields.io/badge/MediaPipe-blue?style=for-the-badge)](#)
+[![Computer Vision](https://img.shields.io/badge/Computer%20Vision-orange?style=for-the-badge)](#)
 
-## Install
+</div>
+
+---
+
+## 1. Giới thiệu
+
+**2D Hand-Controlled Platform Game** là một trò chơi platformer được điều khiển hoàn toàn bằng **cử chỉ tay thông qua webcam**. Dự án kết hợp giữa **Computer Vision (MediaPipe)** và **game 2D (Pygame)** để tạo trải nghiệm điều khiển không chạm.
+
+Hệ thống gồm:
+
+- **Hand Tracking Module (`hand_tracking.py`)**  
+  - Nhận diện bàn tay theo thời gian thực bằng MediaPipe  
+  - Phân tích landmark để xác định cử chỉ  
+
+- **Game Engine (`game.py`)**  
+  - Xử lý gameplay, physics, map, enemy, coin  
+  - Render UI, animation và hiệu ứng  
+
+- **Main Controller (`main.py`)**  
+  - Điều phối chương trình  
+  - Quản lý đa luồng (threading)  
+
+---
+
+## 1.1 Điều khiển bằng cử chỉ
+
+### 🎮 Mapping cử chỉ
+
+- 👉 **Move Left**: giơ ngón cái (landmark 4)  
+- 👉 **Move Right**: giơ ngón út (landmark 20)  
+- 👉 **Jump**: giơ ngón trỏ (landmark 8)  
+- 👉 **No hand detected**: đứng yên  
+
+---
+
+## 2. Các công nghệ được sử dụng
+
+<div align="center">
+
+[![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](#)
+[![Pygame](https://img.shields.io/badge/Pygame-green?style=for-the-badge)](#)
+[![MediaPipe](https://img.shields.io/badge/MediaPipe-blue?style=for-the-badge)](#)
+[![Threading](https://img.shields.io/badge/Threading-lightgrey?style=for-the-badge)](#)
+
+</div>
+
+---
+
+## 3. Tính năng nổi bật
+
+- 🎮 Gameplay platformer 2D mượt  
+- ✋ Điều khiển bằng cử chỉ (gesture control)  
+- 🧠 Nhận diện tay realtime  
+- 🧵 Xử lý đa luồng (game + camera)  
+- 🎨 UI hiện đại (HUD, overlay, indicator)  
+- 🌄 Hiệu ứng hình ảnh (parallax, vignette, progress bar)  
+- 🏃 Animation nhân vật mượt  
+
+---
+
+## 4. Cấu trúc project
 
 ```bash
-pip install -r requirements.txt
-```
-
-## Run
-
-```bash
-python main.py
-```
-
-## Controls
-
-- Move left: raise thumb (landmark 4)
-- Move right: raise pinky finger (landmark 20)
-- Jump: raise index finger (landmark 8)
-- No hand detected: the character stays still (hand-only mode; no keyboard control during gameplay)
-- A live hand-recognition preview is shown in the top-right corner of the game window
-- UI upgraded: modern HUD panel, gesture status chips (L/R/J), and polished game-over overlay
-- Visual polish: parallax clouds/hills, progress bar, vignette effect, and richer platform shading
-- Player animation upgraded: smoother running cycle and distinct jump-up/jump-down poses
-- Menu flow: only Start/Quit; Start opens 3 map tiles and selecting Map 1 starts the game immediately
-- Maps refined: cleaner platform spacing, better alignment to world grid, and tuned spawn/coin placement
-
-## Assets
-
-Optional assets can be placed in `assets/`:
-
-- `assets/images/background.png` (full-screen background)
-- `assets/images/tiles/grass/0.png` (ground tile)
-- `assets/images/tiles/stone/0.png` (platform tile)
-- `assets/images/entities/player/idle/*.png`, `run/*.png`, `jump/*.png` (player animation frames)
-
-If they are missing, the game draws clean fallback graphics in code.
-
-## Notes
-
-- The game uses threading: one thread for webcam hand tracking, one thread for the pygame loop.
-- If the camera cannot open, the game still runs with keyboard fallback.
-- The menu lets you choose difficulty and map with the mouse.
-
-## Stages
-
-- Step 1: keyboard-only platformer with gravity, jumping, and smooth movement.
-- Step 2: MediaPipe hand tracking mapped to left, right, and jump gestures.
-- Step 3: scrolling map and camera follow.
-- Step 4: coins and enemies.
-- Step 5: mouse menu for difficulty and map selection.
-
-## Common Issues
-
-- Camera not working: close apps that use the webcam, then try another index in `VideoCapture`.
-- MediaPipe import error: upgrade `pip` and reinstall `mediapipe`.
-- Pygame lag: lower the camera resolution in `hand_tracking.py` and keep the preview window disabled.
+.
+├── main.py
+├── hand_tracking.py
+├── game.py
+├── assets/
+│   ├── images/
+│   │   ├── background.png
+│   │   ├── tiles/
+│   │   └── entities/player/
+├── requirements.txt
+└── README.md
