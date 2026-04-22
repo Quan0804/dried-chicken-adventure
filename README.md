@@ -83,3 +83,40 @@ Hệ thống gồm:
 │   │   └── entities/player/
 ├── requirements.txt
 └── README.md
+```
+---
+
+## 5. Cài đặt và chạy
+
+### 5.1. Cài đặt
+
+```bash
+pip install -r requirements.txt
+```
+### 5.2. Chạy game
+
+```bash
+python main.py
+```
+---
+
+## 6. Assets (tùy chọn)
+
+- assets/images/background.png
+- assets/images/tiles/grass/0.png
+- assets/images/tiles/stone/0.png
+- assets/images/entities/player/idle/*.png
+- assets/images/entities/player/run/*.png
+- assets/images/entities/player/jump/*.png
+- 👉 Nếu không có asset → game sẽ tự render bằng code.
+
+---
+
+## 7. Luồng hoạt động
+
+- Camera khởi tạo
+- Thread hand tracking chạy riêng
+- Nhận diện landmark bàn tay
+- Map sang hành động (left/right/jump)
+- Game loop xử lý physics & render
+- Hiển thị realtime
